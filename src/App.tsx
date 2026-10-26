@@ -11,8 +11,8 @@ function App() {
   const [view, setView] = useState<View>("home")
   return (
     <>
-      <div className="scanlines h-dvh overflow-hidden flex flex-col">
-      <Nav view={view} setView={setView} />
+      <div className="scanlines h-dvh overflow-y-auto flex flex-col">
+      <Nav view={view} onNavigate={setView} />
       
       <main className="flex-1 min-h-0">
         {view === "home" && <Hero />}

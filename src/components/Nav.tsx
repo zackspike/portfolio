@@ -1,18 +1,20 @@
-import type { Dispatch, SetStateAction } from 'react'
 import type { View } from '../types'
 
 type NavProps = {
   view: View
-  setView: Dispatch<SetStateAction<View>>
+  onNavigate: (view: View) => void
 }
 
-export default function Nav({ view, setView}: NavProps) {
+const items: View[] = ['home', 'about', 'projects', 'contact']
+
+export default function Nav({ view, onNavigate }: NavProps) {
     return (
         <nav id="nav">
-            <button onClick={() => setView('home')}>Home</button>
-            <button onClick={() => setView('about')}>About</button>
-            <button onClick={() => setView('projects')}>Projects</button>
-            <button onClick={() => setView('contact')}>Contact</button>
+            {items.map((item) => (
+                <button key={item} onClick={() => onNavigate(item)} className={view === item ? 'active' : ''}>
+                    {item.charAt(0).toUpperCase() + item.slice(1)}
+                </button>
+            ))}
             <span>Current view: {view}</span>
         </nav>
     )

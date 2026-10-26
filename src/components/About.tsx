@@ -16,8 +16,8 @@ export function About() {
       </nav>
 
       {active === "Presentación" && <p>...</p>}
-      {/* TODO: contenido de Apps */}
-      {/* TODO: contenido de Tools */}
-    </section>
+      {active === "Apps" && <p>...</p>}
+      {active === "Tools" && <p>...</p>}
+      </section>
   );
 }

@@ -4,6 +4,19 @@
   --font-pixel: "Press Start 2P", monospace;
   --font-vt: "VT323", monospace;
   --font-silkscreen: "Silkscreen", monospace;
+  --ivory: #F6F7EA;
+  --burn-peach: #CD7561;
+  --rosy-copper: #B85544;
+  --dim-gray: #696F75;
+  --shadow-gray: #282724;
+  --khaki-beige: #B3A496;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--shadow-gray);
+  font-family: var(--font-vt);
+  font-size: 2rem;
 }
 
 .scanlines::after {
@@ -21,6 +34,6 @@
 }
 
 .pixel-box {
-  border: 3px solid currentColor;
-  box-shadow: 4px 4px 0 currentColor;
+  border: 3px solid var(--shadow-gray);
+  box-shadow: 4px 4px 0 var(--shadow-gray);
 }

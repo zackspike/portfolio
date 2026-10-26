@@ -6,7 +6,7 @@ type ButtonProps = {
     active?: boolean
 }
 
-export default function Button({ onClick, children, active = false }: ButttonProps) {
+export default function Button({ onClick, children, active = false }: ButtonProps) {
     return (
         <button
             onClick={onClick}

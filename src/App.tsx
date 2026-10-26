@@ -6,6 +6,7 @@ import Hero from './components/Hero'
 import Nav from './components/Nav'
 import Projects from './components/Projects'
 import type { View } from './types'
+import Window from './components/Window'
 
 function App() {
   const [view, setView] = useState<View>("home")
@@ -15,10 +16,26 @@ function App() {
       <Nav view={view} onNavigate={setView} />
       
       <main className="flex-1 min-h-0">
-        {view === "home" && <Hero />}
-        {view === "about" && <About />}
-        {view === "projects" && <Projects />}
-        {view === "contact" && <Contact />}
+        {view === "home" && (
+          <Window title="home.md">
+            <Hero />
+          </Window>
+        )}
+        {view === "about" && (
+          <Window title="about.md">
+            <About />
+          </Window>
+        )}
+        {view === "projects" && (
+          <Window title="projects.md">
+            <Projects />
+          </Window>
+        )}
+        {view === "contact" && (
+          <Window title="contact.md">
+            <Contact />
+          </Window>
+        )}
       </main>
 
       <DevicePlayer />

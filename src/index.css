@@ -13,8 +13,8 @@
 }
 
 body {
-  background-color: var(--ivory);
-  color: var(--shadow-gray);
+  background-color: var(--color-ivory);
+  color: var(--color-shadow-gray);
   font-family: var(--font-vt);
   font-size: 1.5rem;
 }
@@ -29,11 +29,11 @@ body {
     to bottom,
     transparent 0,
     transparent 2px,
-    rgba(40, 39, 36, 0.06)
+    color-mix(in srgb, var(--color-shadow-gray) 6%, transparent) 3px
   );
 }
 
 .pixel-box {
-  border: 3px solid var(--shadow-gray);
-  box-shadow: 4px 4px 0 var(--shadow-gray);
+  border: 3px solid var(--color-shadow-gray);
+  box-shadow: 4px 4px 0 var(--color-shadow-gray);
 }

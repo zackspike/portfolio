@@ -17,7 +17,7 @@ export default function About() {
 
       {active === "Presentación" && <p>...</p>}
       {active === "Apps" && <p>...</p>}
-      {active === "Tools" && <p>...</p>}
+      {active === "Tools" && <p></p>}
       </section>
   );
 }

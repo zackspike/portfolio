@@ -19,6 +19,11 @@ body {
   font-size: 1.5rem;
 }
 
+h1 {
+  font-family: var(--font-pixel);
+  color: var(--color-burn-peach);
+}
+
 .scanlines::after {
   content: "";
   position: fixed;

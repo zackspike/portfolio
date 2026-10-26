@@ -12,13 +12,13 @@ function App() {
   const [view, setView] = useState<View>("home")
   return (
     <>
-      <div className="scanlines h-dvh overflow-y-auto flex flex-col">
+      <div className="scanlines h-dvh overflow-hidden flex flex-col">
       <Nav view={view} onNavigate={setView} />
       
-      <main className="flex-1 min-h-0">
+      <main className="flex-1 min-h-0 overflow-y-auto">
         {view === "home" && (
           <Window title="home.md">
-            <Hero />
+            <Hero onNavigate={setView} />
           </Window>
         )}
         {view === "about" && (

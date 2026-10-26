@@ -1,3 +1,4 @@
+import Button from './Button'
 import type { View } from '../types'
 
 type NavProps = {
@@ -9,13 +10,16 @@ const items: View[] = ['home', 'about', 'projects', 'contact']
 
 export default function Nav({ view, onNavigate }: NavProps) {
     return (
-        <nav id="nav">
+        <nav id="nav" className="flex gap-2 p-2 border-b-3 border-shadow-gray bg-khaki-beige">
             {items.map((item) => (
-                <button key={item} onClick={() => onNavigate(item)} className={view === item ? 'active' : ''}>
+                <Button
+                    key={item}
+                    onClick={() => onNavigate(item)}
+                    active={view === item}
+                >
                     {item.charAt(0).toUpperCase() + item.slice(1)}
-                </button>
+                </Button>
             ))}
-            <span>Current view: {view}</span>
         </nav>
     )
 }

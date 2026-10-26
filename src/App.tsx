@@ -1,4 +1,4 @@
-import { About } from './components/About'
+import About from './components/About'
 import Contact from './components/Contact'
 import DevicePlayer from './components/DevicePlayer'
 import Hero from './components/Hero'
@@ -9,12 +9,14 @@ function App() {
 
   return (
     <>
+      <div className="scanlines">
       <Nav />
       <Hero />
       <About />
       <Projects />
       <DevicePlayer />
       <Contact />
+      </div>
     </>
   )
 }

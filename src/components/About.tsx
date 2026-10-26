@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const tabs = ["Presentación", "Apps", "Tools"] as const;
 
-export function About() {
+export default function About() {
   const [active, setActive] = useState<(typeof tabs)[number]>("Presentación");
 
   return (

@@ -1,9 +1,6 @@
-type Language = {
-    name: string;
-    image: string;
-}
+import type { Tech } from "../types";
 
-export const languages: Language[] = [
+export const languages: Tech[] = [
     {
         name: "TypeScript",
         image: "/logos/typescript.avif"

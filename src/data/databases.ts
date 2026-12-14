@@ -1,9 +1,6 @@
-type Database = {
-    name: string;
-    image: string;
-}
+import type { Tech } from "../types";
 
-export const databases: Database[] = [
+export const databases: Tech[] = [
     {
         name: "PostgreSQL",
         image: "/logos/postgres.avif"

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const tabs = ["Presentation", "Apps", "Tools"] as const;
+const tabs = ["Presentation", "Apps", "Tools", "Libs", "Frameworks", "Languages", "Databases"] as const;
 
 export default function About() {
   const [active, setActive] = useState<(typeof tabs)[number]>("Presentation");
@@ -15,11 +15,15 @@ export default function About() {
         ))}
       </div>
 
-      {active === "Presentation" && <p>Hey! I'm Zack, an Mexican 22 year old software engineer. I love building applications and tinker with tech stuff.
-        I have interest on building my own things and creating new solutions.
+      {active === "Presentation" && <p>Hey! I'm Zack, a Mexican 22 year old software engineer. I love building applications and tinkering with tech stuff.
+        I have interest in building my own things and creating new solutions.
         I like to learn new technologies and apply them to real-world problems.</p>}
       {active === "Apps" && <div>Apps</div>}
-      {active === "Tools" && <div> Langs </div>}
+      {active === "Tools" && <div>Tools</div>}
+      {active === "Libs" && <div>Libs</div>}
+      {active === "Frameworks" && <div>Frameworks</div>}
+      {active === "Languages" && <div>Languages</div>}
+      {active === "Databases" && <div>Databases</div>}
       </section>
   );
 }

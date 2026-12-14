@@ -1,16 +1,13 @@
-type App = {
-    name: string;
-    image: string;
-}
+import type { Tech } from "../types";
 
-export const apps: App[] = [
+export const apps: Tech[] = [
     {
         name: "GitHub",
-        image: "/logos/github.avif"
+        image: "/logos/github.svg"
     },
     {
         name: "Visual Studio Code",
-        image: "/logos/visualstudiocode.avif"
+        image: "/logos/visual-studio-code.svg"
     },
     {
         name: "Neovim",

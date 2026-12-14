@@ -1,14 +1,6 @@
-type Libs = {
-    name: string;
-    image: string;
-}
+import type { Tech } from "../types";
 
-type Frameworks = {
-    name: string;
-    image: string;
-}
-
-export const libs: Libs[] = [
+export const libs: Tech[] = [
     {
         name: "React",
         image: "/logos/react.avif"
@@ -16,20 +8,20 @@ export const libs: Libs[] = [
     {
         name: "TailwindCSS",
         image: "/logos/tailwindcss.avif"
+    }
+]
+
+export const frameworks: Tech[] = [
+    {
+        name: "Express.js",
+        image: "/logos/express.svg"
+    },
+    {
+        name: "FastAPI",
+        image: "/logos/fastapi.svg"
     },
     {
         name: "Next.js",
         image: "/logos/nextjs.avif"
-    }
-]
-
-export const frameworks: Frameworks[] = [
-    {
-        name: "Express.js",
-        image: "/logos/expressjs.avif"
-    },
-    {
-        name: "FastAPI",
-        image: "/logos/fastapi.avif"
     }
 ]

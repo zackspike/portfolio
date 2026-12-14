@@ -1,9 +1,6 @@
-type Tool = {
-    name: string;
-    image: string;
-}
+import type { Tech } from "../types";
 
-export const tools: Tool[] = [
+export const tools: Tech[] = [
     {
         name: "Docker",
         image: "/logos/docker.avif"

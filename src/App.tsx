@@ -10,6 +10,7 @@ import Window from './components/Window'
 
 function App() {
   const [view, setView] = useState<View>("home")
+  
   return (
     <>
       <div className="scanlines h-dvh overflow-hidden flex flex-col">

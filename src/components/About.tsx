@@ -1,29 +1,53 @@
 import { useState } from "react";
+import Button from "./Button";
+import { apps } from "../data/apps";
+import { tools } from "../data/tools";
+import { libs, frameworks } from "../data/libs_and_frameworks";
+import { languages } from "../data/languages";
+import { databases } from "../data/databases";
 
-const tabs = ["Presentation", "Apps", "Tools", "Libs", "Frameworks", "Languages", "Databases"] as const;
+const sections = {
+  Apps: apps,
+  Tools: tools,
+  Libs: libs,
+  Frameworks: frameworks,
+  Languages: languages,
+  Databases: databases,
+}
+
+type Sectioon = keyof typeof sections;
+type Tab = "Presentation" | Sectioon;
+
+const tabs: Tab[] = ["Presentation", ...(Object.keys(sections) as Sectioon[])];
 
 export default function About() {
   const [active, setActive] = useState<(typeof tabs)[number]>("Presentation");
-
+  
   return (
     <section id="about">
+      {/* (D) Tabs */}
       <div className="flex gap-2 mb-4">
         {tabs.map((t) => (
-          <button key={t} onClick={() => setActive(t)}>
+          <Button key={t} active={active === t} onClick={() => setActive(t)}>
             {t}
-          </button>
+          </Button>
         ))}
       </div>
-
-      {active === "Presentation" && <p>Hey! I'm Zack, a Mexican 22 year old software engineer. I love building applications and tinkering with tech stuff.
+      
+      {/* (E) Content */}
+      {active === "Presentation" ? (
+        <p>Hey! I'm Zack, a Mexican 22 year old software engineer. I love building applications and tinkering with tech stuff.
         I have interest in building my own things and creating new solutions.
-        I like to learn new technologies and apply them to real-world problems.</p>}
-      {active === "Apps" && <div>Apps</div>}
-      {active === "Tools" && <div>Tools</div>}
-      {active === "Libs" && <div>Libs</div>}
-      {active === "Frameworks" && <div>Frameworks</div>}
-      {active === "Languages" && <div>Languages</div>}
-      {active === "Databases" && <div>Databases</div>}
+        I like to learn new technologies and apply them to real-world problems.</p>) : (
+          <ul className="flex md:items-center items-center gap-6">
+            {sections[active].map((item) => (
+              <li key={item.name} className="flex flex-col items-center gap-2">
+                <img src={item.image} alt={item.name} className="w-16 h-16" />
+                <span>{item.name}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
   );
 }

@@ -10,3 +10,7 @@ export type Project = {
     description: string,
     tags: string[]
 }
+
+export type Interest = {
+    name: string
+}

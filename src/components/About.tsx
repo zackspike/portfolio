@@ -15,20 +15,20 @@ const sections = {
   Databases: databases,
 }
 
-type Sectioon = keyof typeof sections;
-type Tab = "Presentation" | Sectioon;
+type Section = keyof typeof sections;
+type Tab = "Presentation" | Section;
 
-const tabs: Tab[] = ["Presentation", ...(Object.keys(sections) as Sectioon[])];
+const tabs: Tab[] = ["Presentation", ...(Object.keys(sections) as Section[])];
 
 export default function About() {
-  const [active, setActive] = useState<(typeof tabs)[number]>("Presentation");
+  const [active, setActive] = useState<Tab>("Presentation");
   
   return (
     <section id="about">
       {/* (D) Tabs */}
       <div className="flex gap-2 mb-4">
         {tabs.map((t) => (
-          <Button key={t} active={active === t} onClick={() => setActive(t)}>
+          <Button key={t} active={active === t} aria-current="page" aria-pressed={active === t} onClick={() => setActive(t)}>
             {t}
           </Button>
         ))}
@@ -42,7 +42,7 @@ export default function About() {
           <ul className="flex md:items-center items-center gap-6">
             {sections[active].map((item) => (
               <li key={item.name} className="flex flex-col items-center gap-2">
-                <img src={item.image} alt={item.name} className="w-16 h-16" />
+                <img src={item.image} alt="" className="w-16 h-16" width="64" height="64" />
                 <span>{item.name}</span>
               </li>
             ))}

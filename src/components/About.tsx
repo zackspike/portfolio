@@ -28,7 +28,7 @@ export default function About() {
       {/* (D) Tabs */}
       <div className="flex gap-2 mb-4">
         {tabs.map((t) => (
-          <Button key={t} active={active === t} aria-current="page" aria-pressed={active === t} onClick={() => setActive(t)}>
+          <Button key={t} active={active === t} toggle onClick={() => setActive(t)}>
             {t}
           </Button>
         ))}

@@ -1,8 +1,4 @@
-type Project = {
-    title: string;
-    description: string;
-    tags: string[];
-}
+import type { Project } from "../types";
 
 export const projects: Project[] = [
     {

@@ -1,19 +1,12 @@
 import { projects } from '../data/projects';
+import ProjectCard from './ProjectCard';
 
 export default function Projects() {
     return (
-        <section id="projects">
+        <section id="projects" className="grid gap-4 md:grid-cols-2">
             {projects.map((project) => (
-                <div key={project.title}>
-                    <h2>{project.title}</h2>
-                    <p>{project.description}</p>
-                    <ul>
-                        {project.tags.map((tag) => (
-                            <li key={tag}>{tag}</li>
-                        ))}
-                    </ul>
-                </div>
-                ))}
+                <ProjectCard key={project.title} project={project} />
+            ))}
         </section>
     )
 }

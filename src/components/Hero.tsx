@@ -11,7 +11,7 @@ export default function Hero({ onNavigate }: HeroProps) {
             <div>
                 <h1 className="font-pixel text-2xl text-burn-peach">Hi, I'm Zack <span className="animate-pulse">_</span></h1>
                 <p>And this is my first and personal website. :D </p>
-                <div  className="flex gap-4 mt-4">
+                <div className="flex gap-4 mt-4">
                     <Button
                         onClick={() => onNavigate('projects')}
                         >
